@@ -654,3 +654,48 @@ body:not(.bg-cream) .header:not(.scrolled) .logo, body:not(.bg-cream) .header:no
 .promo-soin img { width: 100%; height: auto; border-radius: 1rem; }
 .promo-soin-info p { margin: 0.8rem 0; }
 @media (max-width: 768px) { .promo-soin { grid-template-columns: 1fr; gap: 1.2rem; padding: 1.2rem; } }
+
+/* ==========================================================================
+   CORRECTIFS AUDIT 2026-11 — PRIORITÉ 1 (première impression)
+   ========================================================================== */
+/* 1. En-tête transparent : voile sombre en haut pour que les liens blancs restent
+      lisibles quelle que soit l'image dessous. */
+body:not(.bg-cream) .header:not(.scrolled) {
+    background: linear-gradient(to bottom, rgba(17, 17, 17, 0.85), rgba(17, 17, 17, 0.55) 70%, rgba(17, 17, 17, 0));
+}
+body:not(.bg-cream) .header:not(.scrolled) .logo-subtitle { color: #d1d5db; }
+
+/* 2-3. Héros de l'accueil : fond noir uni, texte à gauche, photo entière à droite
+        dans un cadre arrondi (plus de bandes blanches). */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 4rem;
+    align-items: center;
+    min-height: min(100vh, 860px);
+    padding: 8rem max(5%, calc((100% - 1240px) / 2)) 4rem;
+    background: radial-gradient(ellipse at 75% 50%, #3d3d3d 0%, var(--color-dark) 60%);
+}
+.hero-content { width: auto; max-width: none; padding: 0; }
+.hero-content h1 { line-height: 1.15; }
+.hero-image {
+    position: relative; right: auto; top: auto; width: 100%; height: auto;
+    aspect-ratio: auto; border-radius: 1.5rem; background: #f6f7f9;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45); outline: 1px solid rgba(243, 146, 0, 0.35); outline-offset: 10px;
+}
+.hero-image img { height: auto !important; object-fit: cover !important; transform: none; }
+.hero-image:hover img { transform: none; }
+.hero .btn-outline { border-color: var(--color-white); color: var(--color-white); }
+.hero .btn-outline:hover { background: var(--color-white); color: var(--color-dark); }
+
+/* 4. Boutons flottants : plus compacts, et le contenu peut défiler au-dessus. */
+.promo-float .promo-float-icon { font-size: 1.15rem; line-height: 1; }
+
+/* 5. Les sections ciblées par une ancre ne passent plus sous l'en-tête fixe. */
+html { scroll-padding-top: 90px; }
+section[id], [id].product-category-section, .faq-section { scroll-margin-top: 90px; }
+/* Première section juste sous l'en-tête fixe : on réserve sa hauteur. */
+.header + .section-padding { padding-top: calc(6rem + 40px); }
+/* Sur ordinateur, le lien « Promos » du menu est toujours visible : le badge
+   flottant ferait doublon et masquerait le bord des cartes. */
+@media (min-width: 769px) { .promo-float { display: none; } }

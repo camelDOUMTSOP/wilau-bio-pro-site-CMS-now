@@ -277,3 +277,31 @@ html, body {
     .promo-card .product-price.promo-price { font-size: 0.85rem !important; line-height: 1.4; }
     .promo-card .product-price.promo-price s { display: block; margin: 0; }
 }
+
+/* ==========================================================================
+   CORRECTIFS AUDIT 2026-11 — PRIORITÉ 1 (mobile / tablette)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; min-height: auto; padding: 6.5rem 5% 3.5rem; text-align: center; }
+    .hero-image { order: -1; height: auto; border-radius: 1.25rem; outline-offset: 6px; max-width: 640px; margin: 0 auto; }
+    .hero-content { padding: 0; }
+}
+@media (max-width: 768px) {
+    /* En-tête plus fin : libère de la hauteur et réduit la zone masquée. */
+    .header, .header.scrolled { padding: 0.6rem 0; }
+    html { scroll-padding-top: 76px; }
+    section[id], [id].product-category-section, .faq-section { scroll-margin-top: 76px; }
+    .hero { padding-top: 5.5rem; }
+
+    /* Badge promo : une simple pastille, et WhatsApp un peu plus petit. */
+    .promo-float { width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50%; left: 14px; bottom: 16px; }
+    .promo-float .promo-float-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .promo-float .promo-float-icon { font-size: 1.4rem; }
+    .whatsapp-float { bottom: 16px; right: 14px; }
+    /* Marge en bas de page : le pied de page n'est plus caché par les boutons. */
+    body { padding-bottom: 76px; }
+    .footer-bottom { padding-bottom: 2rem; }
+}
+@media (max-width: 768px) {
+    .header + .section-padding { padding-top: calc(4rem + 40px); }
+}

@@ -3,9 +3,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. STICKY HEADER & MENU HAMBURGER (Gardés tels quels)
     const header = document.getElementById('header');
     if (header) {
-        window.addEventListener('scroll', () => {
-            header.classList.toggle('scrolled', window.scrollY > 50);
-        });
+        // Les pages à fond clair démarrent déjà avec un en-tête blanc (« scrolled ») : on le garde.
+        const alwaysSolid = header.classList.contains('scrolled');
+        const update = () => header.classList.toggle('scrolled', alwaysSolid || window.scrollY > 50);
+        window.addEventListener('scroll', update, { passive: true });
+        update();
     }
     const hamburger = document.getElementById('hamburger');
     const navMenu = document.getElementById('nav-menu');
@@ -227,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const btn = document.createElement('a');
                 btn.href = '/promotions';
                 btn.className = 'promo-float';
-                btn.innerHTML = '🔥 <span>Promo en cours</span>';
+                btn.innerHTML = '<span class="promo-float-icon" aria-hidden="true">🔥</span><span class="promo-float-label">Promo en cours</span>';
                 btn.setAttribute('aria-label', 'Voir la promotion en cours');
                 document.body.appendChild(btn);
             }
