@@ -720,3 +720,42 @@ body :is(.bg-dark, .text-light) :is(.product-card, .premium-card, .blog-card.ful
 .article-banner::after { background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)) !important; }
 .article-banner h1 { text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
 .article-inline-img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto 2rem; border-radius: 1rem; box-shadow: var(--shadow-soft); }
+
+/* ==========================================================================
+   CORRECTIFS AUDIT 2026-11 — PRIORITÉ 3 (mise en page)
+   ========================================================================== */
+/* 9. Cartes du blog : image pleine largeur en haut, ratio fixe, cartes de même hauteur. */
+.blog-card { display: flex; flex-direction: column; height: 100%; border-radius: 1.25rem; overflow: hidden; }
+.blog-card .img-wrapper, .blog-card .img-wrapper.aspect-landscape {
+    display: block; aspect-ratio: 16 / 10 !important; height: auto !important; padding: 0 !important;
+    border-radius: 0 !important; box-shadow: none; background: #f3f0eb; flex-shrink: 0;
+}
+.blog-card .img-wrapper img { object-fit: cover !important; object-position: center top; transform: none !important; }
+.blog-card:hover .img-wrapper img { transform: scale(1.04) !important; }
+.blog-card .blog-info { display: flex; flex-direction: column; flex-grow: 1; text-align: left; padding: 1.5rem !important; }
+.blog-card .blog-info h3 { font-size: 1.15rem; line-height: 1.35; }
+.blog-card .blog-info p { font-size: 0.92rem; line-height: 1.6; }
+.blog-card .blog-info .btn { margin-top: auto; align-self: flex-start; }
+.blog-card .blog-info h3 a { color: inherit; text-decoration: none; }
+.blog-card .blog-info h3 a:hover { text-decoration: underline; }
+.blog-preview .blog-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); }
+.blog-preview .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); max-width: 1000px; margin: 0 auto; }
+
+/* 10. Formulaire de contact : champs pleine largeur, hauteur tactile ≥ 48 px. */
+.contact-section .split-layout { align-items: flex-start; }
+.contact-form-ui { width: 100%; }
+.premium-form { width: 100%; }
+.premium-form input, .premium-form select { min-height: 52px; }
+.premium-form textarea { min-height: 140px; resize: vertical; }
+.premium-form select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, #6b7280 50%), linear-gradient(135deg, #6b7280 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 44px; }
+.premium-form .btn { min-height: 52px; }
+
+/* 13. « Nos Essentiels Beauté » : 4 produits sur ordinateur. */
+.home-products.grid-4 { gap: 2rem; max-width: 1200px; margin: 0 auto; padding-top: 1rem; }
+.home-products.grid-4 .premium-card { max-width: none; margin: 0; transform: none; }
+.home-products.grid-4 .premium-card.best-seller:hover { transform: translateY(-10px); }
+.home-products.grid-4 .premium-card .img-wrapper { height: 260px !important; }
+.home-products.grid-4 .premium-card h3 { font-size: 1.15rem; }
+.home-products > * { min-width: 0; }
+.badge-best-seller { white-space: nowrap; }
+.blog-preview .blog-card .img-wrapper img { object-position: center 40%; }

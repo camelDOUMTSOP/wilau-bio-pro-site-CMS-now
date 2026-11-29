@@ -102,7 +102,7 @@
                 <p>Vous souhaitez des conseils personnalisés, en savoir plus sur nos produits ou prendre rendez-vous au cabinet ?</p>
                 <div class="contact-info mt-2">
                     <p><strong>WhatsApp Direct :</strong><br>
-                   <a href="https://wa.me/237699430350?text=Bonjour%20WiLAU%20BIO%20%E2%9C%A8%2C%20je%20viens%20de%20parcourir%20votre%20page%20contact%20et%20j'aimerais%20échanger%20avec%20vous%20concernant%20vos%20services." class="gold-text" target="_blank">+237 6 99 43 03 50</a>
+                   <a href="https://wa.me/237699430350?text=Bonjour%20WiLAU%20BIO%20%E2%9C%A8%2C%20je%20viens%20de%20parcourir%20votre%20page%20contact%20et%20j'aimerais%20échanger%20avec%20vous%20concernant%20vos%20services." class="gold-text" target="_blank">+237 6 99 43 03 50</a></p>
                     <p><strong>Localisation :</strong><br> Douala & Yaoundé, Cameroun</p>
                 </div>
             </div>
@@ -110,11 +110,11 @@
                 <form class="premium-form" onsubmit="sendToWhatsApp(event)">
                     <div class="form-group">
                         <label for="name">Votre Nom</label>
-                        <input type="text" id="name" placeholder="Ex: Amina" required>
+                        <input type="text" id="name" name="name" autocomplete="name" placeholder="Ex: Amina" required>
                     </div>
                     <div class="form-group">
                         <label for="subject">Sujet</label>
-                        <select id="subject">
+                        <select id="subject" name="subject">
                             <option>Conseil produit</option>
                             <option>Réservation de soin</option>
                             <option>Partenariat</option>
@@ -122,7 +122,7 @@
                     </div>
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" rows="4" placeholder="Votre message..." required></textarea>
+                        <textarea id="message" name="message" rows="5" placeholder="Votre message..." required></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary full-width">Envoyer la demande</button>
                 </form>
@@ -145,6 +145,7 @@
                     }
                 </script>
             </div>
+        </div>
     </section>
 
    <footer class="footer-pro">
