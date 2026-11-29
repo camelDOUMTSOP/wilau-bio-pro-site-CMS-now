@@ -366,7 +366,8 @@ body:not(.bg-cream) .header:not(.scrolled) .logo, body:not(.bg-cream) .header:no
 .value-card:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-10px); }
 
 .cta-section {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("assets/images/wilau img 1.jpg");
+    background-color: var(--color-darker);
+    background-image: linear-gradient(rgba(17, 17, 17, 0.78), rgba(17, 17, 17, 0.85)), url("../assets/images/wilau img 7.webp");
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
@@ -699,3 +700,23 @@ section[id], [id].product-category-section, .faq-section { scroll-margin-top: 90
 /* Sur ordinateur, le lien « Promos » du menu est toujours visible : le badge
    flottant ferait doublon et masquerait le bord des cartes. */
 @media (min-width: 769px) { .promo-float { display: none; } }
+
+/* ==========================================================================
+   CORRECTIFS AUDIT 2026-11 — PRIORITÉ 2 (lisibilité, contraste WCAG AA)
+   ========================================================================== */
+/* Texte courant sur fond sombre : gris clair (≥ 9:1 sur #333) au lieu du gris
+   foncé par défaut des paragraphes. */
+body :is(.bg-dark, .text-light, .footer, .cta-section) :is(p, li) { color: #d1d5db; }
+.footer-col p, .footer-col ul a, .footer-col ul li { color: #b8bec8; }
+.footer-bottom, .footer-bottom p { color: #b8bec8; }
+.site-credit { opacity: 1; }
+.footer .site-credit a, .footer-bottom .site-credit a { color: var(--color-gold); }
+.footer p { margin-bottom: 0.5rem; }
+/* Les cartes blanches posées sur un fond sombre gardent leur texte foncé. */
+body :is(.bg-dark, .text-light) :is(.product-card, .premium-card, .blog-card.full-shadow) :is(p, li) { color: #4b5563; }
+
+/* Article cacao : bannière photo sans texte + voile plus soutenu ; l'infographie
+   passe dans le corps de l'article. */
+.article-banner::after { background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)) !important; }
+.article-banner h1 { text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
+.article-inline-img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto 2rem; border-radius: 1rem; box-shadow: var(--shadow-soft); }

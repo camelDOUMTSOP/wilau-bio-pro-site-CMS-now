@@ -299,9 +299,9 @@ html, body {
     .promo-float .promo-float-icon { font-size: 1.4rem; }
     .whatsapp-float { bottom: 16px; right: 14px; }
     /* Marge en bas de page : le pied de page n'est plus caché par les boutons. */
-    body { padding-bottom: 76px; }
-    .footer-bottom { padding-bottom: 2rem; }
+    .footer-pro .footer-bottom, footer.footer { padding-bottom: 90px; }
 }
 @media (max-width: 768px) {
     .header + .section-padding { padding-top: calc(4rem + 40px); }
 }
+@media (max-width: 992px) { .cta-section { background-attachment: scroll; } }
