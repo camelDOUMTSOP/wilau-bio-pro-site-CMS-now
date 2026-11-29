@@ -2,6 +2,16 @@
 
 Historique des actions menées dans le cadre de l'objectif : 10 nouveaux clients en 3 mois (01/09/2026 → 01/12/2026). Contexte permanent du projet : voir [CLAUDE.md](CLAUDE.md).
 
+## 2026-11-29 — Audit visuel « portfolio GoLead Forge » (20 points) + promotion de fin d'année
+
+- **Promotion (19-29/11)** : page fixe `/promotions` (content/promotion.md, rubrique « Promotion » du CMS), 25 produits jusqu'au 5 janvier 2027 inclus, Pack Beauté du cabinet de Yaoundé. Lien « Promos » dans le menu, badge, prix barrés et message WhatsApp « promotion » gérés par js/main.js : tout disparaît seul après la date de fin.
+- **P1** : menu lisible avant défilement (voile sombre), héros de l'accueil recomposé (photo entière dans un cadre), badge promo réduit à une pastille sur mobile et masqué sur ordinateur, en-tête qui ne masque plus le haut des pages ni les ancres.
+- **P2** : contraste AA du texte sur fond sombre, bannières d'articles sans texte (infographies déplacées dans le corps), bandeau CTA réparé (image de fond inexistante).
+- **P3** : cartes de blog 16:10 en cover, formulaire de contact réparé, photos produit dans la grille promo, 4 produits dans « Nos Essentiels ».
+- **P4** : Font Awesome remplacé par des SVG intégrés (scripts/icons.mjs), images redimensionnées, width/height + lazy automatiques via le générateur.
+- **P5** : 60 fichiers renommés sans espaces, image de partage 1200×630 (`og-wilau-bio.jpg`) + twitter:card, meta keywords supprimée. Données structurées laissées conformes à la décision du 2026-09-01 (une adresse : Yaoundé ; zone servie : Douala + Yaoundé).
+- En suspens : suppression des ~230 images inutilisées de assets/ (~35 Mo, jamais chargées par les pages) — à valider par l'utilisateur.
+
 ## 2026-10-21 — Recherche de mots-clés + catalogue mobile épuré
 
 - Recherche AnswerThePublic enregistrée dans `mots-cles-seo.md` (29 mots-clés, priorités). Sujet le plus recherché : taches brunes / hyperpigmentation (≈ 2 100 + 875 recherches/mois), puis bienfaits du beurre de karité (≈ 1 500).

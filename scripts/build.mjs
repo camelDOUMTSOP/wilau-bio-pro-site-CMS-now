@@ -94,7 +94,12 @@ function polishImages(html) {
 // Finitions appliquées à toute page HTML (générée ou écrite à la main) :
 // icônes Font Awesome → SVG intégré, et plus de feuille Font Awesome externe.
 function polishHtml(html) {
-    return polishImages(inlineIcons(html))
+    let out = polishImages(inlineIcons(html));
+    // Carte d'aperçu large sur X/Twitter (et repli pour d'autres réseaux).
+    if (!out.includes('name="twitter:card"')) {
+        out = out.replace(/(\n(\s*)<meta property="og:image" content="([^"]+)">)/, '$1\n$2<meta name="twitter:card" content="summary_large_image">\n$2<meta name="twitter:image" content="$3">');
+    }
+    return out
         .replace(/\s*<link rel="stylesheet" href="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/[^"]+">/g, '');
 }
 

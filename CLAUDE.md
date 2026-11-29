@@ -28,6 +28,9 @@ Départ : 01/09/2026 — Échéance : 01/12/2026.
 - Un lien vers `/produits/<slug>` dans un article ajoute automatiquement la fiche en bas de l'article, et l'article dans la section « À lire sur le blog » de la fiche.
 - Anciennes URL `article?file=xxx.md` : `js/main.js` redirige vers `/blog/<slug>`.
 - CMS : **Sveltia CMS** (`/admin`), backend GitHub, authentification via le worker `jpsolaire-cms-auth.lecoindevcamel.workers.dev` (le même que JP Solaire, code dans `D:\CAMEL\cms-auth-worker`). Collections : articles + fiches produits.
+- Le générateur applique aussi des finitions à **toutes** les pages HTML (générées et écrites à la main) : `<i class="fa…">` → SVG intégré (`scripts/icons.mjs`, plus de Font Awesome), width/height + `loading="lazy"` sur les `<img>`, `twitter:card`. Pour une nouvelle icône, ajouter son tracé dans `scripts/icons.mjs`.
+- Noms de fichiers d'images : minuscules avec tirets, jamais d'espace.
+- Promotion en cours : `content/promotion.md` (rubrique « Promotion » du CMS) → `/promotions` + `data/promo.json` ; bandeau, prix barrés et fin automatique gérés dans `js/main.js`.
 - Prévisualisation locale : `node scripts/serve.mjs` (imite les URL sans `.html` de Cloudflare).
 - `<head>` dupliqué dans chaque page HTML écrite à la main (accueil, produits-services, à propos, blog, 3 articles statiques) — toute balise globale doit y être répétée, ainsi que dans `layout()` de `scripts/build.mjs`.
 
@@ -37,6 +40,7 @@ Départ : 01/09/2026 — Échéance : 01/12/2026.
 - `produits-services.html` — catalogue (filtres Visage / Corps / Cheveux / Packs, 33 fiches dont 5 packs) + prestations du cabinet + FAQ
 - `produits/<slug>` — 33 fiches produits générées (ex. `/produits/serum-potion-magique`)
 - `a-propos-contact.html` — histoire + formulaire de contact
+- `promotions.html` — page promo fixe (générée), réutilisée à chaque promotion
 - `blog.html` — "Journal Beauté"
 - `blog/<slug>` — articles générés depuis le CMS
 - `article-hydratation.html`, `article-cacao.html`, `article-exfoliation.html` — anciens articles statiques écrits à la main
