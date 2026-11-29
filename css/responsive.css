@@ -183,9 +183,9 @@ html, body {
     .social-links { justify-content: center; }
 
     .whatsapp-float { width: 50px; height: 50px; bottom: 20px; right: 20px; }
-    .whatsapp-float i { font-size: 28px; }
+    .whatsapp-float .icon { width: 28px; height: 28px; }
     .whatsapp-float.whatsapp-float-cta { width: auto; padding: 0 18px 0 14px; font-size: 0.95rem; gap: 8px; }
-    .whatsapp-float.whatsapp-float-cta i { font-size: 24px; }
+    .whatsapp-float.whatsapp-float-cta .icon { width: 22px; height: 22px; }
     .promo-float { left: 16px; bottom: 20px; height: 50px; padding: 0 16px; font-size: 0.9rem; }
 }
 

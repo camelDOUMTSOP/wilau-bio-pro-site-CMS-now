@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inlineIcons } from './icons.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://wilaubio.com';
@@ -38,8 +39,15 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/^\uFEFF
 const write = (p, content) => {
     const full = path.join(ROOT, p);
     fs.mkdirSync(path.dirname(full), { recursive: true });
-    fs.writeFileSync(full, content, 'utf8');
+    fs.writeFileSync(full, p.endsWith('.html') ? polishHtml(content) : content, 'utf8');
 };
+
+// Finitions appliquées à toute page HTML (générée ou écrite à la main) :
+// icônes Font Awesome → SVG intégré, et plus de feuille Font Awesome externe.
+function polishHtml(html) {
+    return inlineIcons(html)
+        .replace(/\s*<link rel="stylesheet" href="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/[^"]+">/g, '');
+}
 
 const esc = (s) => String(s ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -881,6 +889,13 @@ function cleanDir(dir) {
     for (const f of fs.readdirSync(full)) {
         if (f.endsWith('.html')) fs.unlinkSync(path.join(full, f));
     }
+}
+
+// Pages écrites à la main : mêmes finitions (idempotent).
+for (const f of fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'))) {
+    const html = read(f);
+    const polished = polishHtml(html);
+    if (polished !== html) write(f, polished);
 }
 
 const products = loadProducts();
