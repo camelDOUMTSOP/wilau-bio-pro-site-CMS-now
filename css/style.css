@@ -367,7 +367,7 @@ body:not(.bg-cream) .header:not(.scrolled) .logo, body:not(.bg-cream) .header:no
 
 .cta-section {
     background-color: var(--color-darker);
-    background-image: linear-gradient(rgba(17, 17, 17, 0.78), rgba(17, 17, 17, 0.85)), url("../assets/images/wilau img 7.webp");
+    background-image: linear-gradient(rgba(17, 17, 17, 0.78), rgba(17, 17, 17, 0.85)), url("../assets/images/wilau-img-7.webp");
     background-attachment: fixed;
     background-size: cover;
     background-position: center;
@@ -774,3 +774,6 @@ body :is(.bg-dark, .text-light) :is(.product-card, .premium-card, .blog-card.ful
 .newsletter-form button .icon { width: 1rem; height: 1rem; }
 .icon-spin { animation: icon-spin 1s linear infinite; }
 @keyframes icon-spin { to { transform: rotate(360deg); } }
+/* Les <img> portent maintenant width/height (anti-saut de mise en page) :
+   on garde des proportions correctes partout où aucune hauteur n'est imposée. */
+img { max-width: 100%; height: auto; }

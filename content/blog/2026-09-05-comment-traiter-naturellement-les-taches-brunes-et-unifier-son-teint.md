@@ -1,7 +1,7 @@
 ---
 title: Comment traiter naturellement les taches brunes et unifier son teint ?
 date: 2026-09-05T09:00:00.000Z
-image: "assets/images/wilau img 4.webp"
+image: "assets/images/wilau-img-4.webp"
 description: Taches noires, cernes, peau terne... Comprendre pourquoi ces marques
   apparaissent sur les peaux foncées et comment retrouver un teint uniforme
   sans agresser sa peau.

@@ -42,10 +42,59 @@ const write = (p, content) => {
     fs.writeFileSync(full, p.endsWith('.html') ? polishHtml(content) : content, 'utf8');
 };
 
+// Dimensions d'une image du site (WebP, PNG ou JPEG), lues dans l'en-tête du fichier.
+// Sert à écrire width/height sur les <img> (évite les sauts de mise en page).
+const sizeCache = new Map();
+function imageSize(src) {
+    if (!src || /^https?:/.test(src)) return null;
+    const rel = decodeURIComponent(src.split(/[?#]/)[0]).replace(/^\/+/, '');
+    if (sizeCache.has(rel)) return sizeCache.get(rel);
+    let size = null;
+    try {
+        const b = fs.readFileSync(path.join(ROOT, rel));
+        if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+            const chunk = b.toString('ascii', 12, 16);
+            if (chunk === 'VP8 ') size = [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+            else if (chunk === 'VP8L') { const n = b.readUInt32LE(21); size = [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+            else if (chunk === 'VP8X') size = [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+        } else if (b.readUInt32BE(0) === 0x89504e47) {
+            size = [b.readUInt32BE(16), b.readUInt32BE(20)];
+        } else if (b[0] === 0xff && b[1] === 0xd8) {
+            for (let i = 2; i < b.length - 9;) {
+                if (b[i] !== 0xff) { i++; continue; }
+                const m = b[i + 1], len = b.readUInt16BE(i + 2);
+                if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) { size = [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; break; }
+                i += 2 + len;
+            }
+        }
+    } catch { /* image absente : pas de dimensions */ }
+    sizeCache.set(rel, size);
+    return size;
+}
+
+// Ajoute width/height (si connus) et chargement différé aux <img> d'une page.
+// Restent en chargement immédiat : le logo, l'image du héros et les images marquées
+// fetchpriority="high" ou loading="eager".
+function polishImages(html) {
+    return html.replace(/<img\b([^>]*?)\s*\/?>/g, (tag, attrs) => {
+        const src = (attrs.match(/\ssrc="([^"]+)"/) || [])[1];
+        if (!src || src.includes('${')) return tag;
+        let a = attrs;
+        if (!/\swidth=/.test(a)) {
+            const size = imageSize(src);
+            if (size) a += ` width="${size[0]}" height="${size[1]}"`;
+        }
+        const eager = /fetchpriority="high"|loading="eager"|alt="Logo /.test(a);
+        if (!eager && !/\sloading=/.test(a)) a += ' loading="lazy"';
+        if (!/\sdecoding=/.test(a)) a += ' decoding="async"';
+        return `<img${a}>`;
+    });
+}
+
 // Finitions appliquées à toute page HTML (générée ou écrite à la main) :
 // icônes Font Awesome → SVG intégré, et plus de feuille Font Awesome externe.
 function polishHtml(html) {
-    return inlineIcons(html)
+    return polishImages(inlineIcons(html))
         .replace(/\s*<link rel="stylesheet" href="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/[^"]+">/g, '');
 }
 
@@ -272,7 +321,7 @@ function layout({ title, description, canonical, ogType = 'website', ogImage, he
     <header class="header scrolled" id="header">
         <div class="container nav-container">
             <a href="/" class="logo-wrapper">
-                <img src="/assets/logos/logo%20wilau.webp" alt="Logo WiLAU BIO" style="height: 48px; width: auto; object-fit: contain;">
+                <img src="/assets/logos/logo-wilau.webp" alt="Logo WiLAU BIO" style="height: 48px; width: auto; object-fit: contain;">
                 <div class="logo-text">
                     <span class="logo-title">WiLAU BIO</span>
                     <span class="logo-subtitle">Cosmétique</span>
@@ -444,7 +493,7 @@ function productPage(p, products, articles) {
 
             <div class="product-hero">
                 <div class="product-hero-img">
-                    <img src="${p.image}" alt="${esc(p.title)} — WiLAU BIO">
+                    <img src="${p.image}" alt="${esc(p.title)} — WiLAU BIO" fetchpriority="high">
                 </div>
                 <div class="product-hero-info">
                     <span class="product-category">${esc(p.categorieLabel)}${p.gamme ? ` · Gamme ${esc(p.gamme)}` : ''}</span>
@@ -581,7 +630,7 @@ function loadArticles() {
                 url: `/blog/${slug}`,
                 title,
                 description: data.description || truncate(plainText(body), 158),
-                image: imageUrl(data.image) || '/assets/images/wilau%20img%208.webp',
+                image: imageUrl(data.image) || '/assets/images/wilau-img-8.webp',
                 date,
                 published: !date || Date.parse(date) <= NOW,
                 body,
@@ -614,7 +663,7 @@ function articlePage(a, articles, products) {
         image: `${SITE}${a.image}`,
         ...(a.date ? { datePublished: a.date, dateModified: a.date } : {}),
         author: { '@type': 'Organization', name: 'WiLAU BIO', url: SITE },
-        publisher: { '@type': 'Organization', name: 'WiLAU BIO', logo: { '@type': 'ImageObject', url: `${SITE}/assets/logos/logo%20wilau.webp` } },
+        publisher: { '@type': 'Organization', name: 'WiLAU BIO', logo: { '@type': 'ImageObject', url: `${SITE}/assets/logos/logo-wilau.webp` } },
         mainEntityOfPage: `${SITE}${a.url}`,
         inLanguage: 'fr-FR',
     };
@@ -638,7 +687,7 @@ function articlePage(a, articles, products) {
             <article class="article-content">
                 <h1>${esc(a.title)}</h1>
                 <span class="article-meta">${a.date ? `Publié le ${formatDate(a.date)} • ` : ''}Conseil beauté WiLAU BIO</span>
-                <img class="article-cover" src="${a.image}" alt="${esc(a.title)}">
+                <img class="article-cover" src="${a.image}" alt="${esc(a.title)}" fetchpriority="high">
                 <div class="article-body-text">
                     ${markdown(a.body)}
                 </div>
@@ -816,7 +865,7 @@ ${ended}
         title: 'Promotions WiLAU BIO — Prix promo cosmétiques naturels Douala & Yaoundé',
         description: desc,
         canonical: '/promotions',
-        ogImage: hasPromo ? (promo.visuels[0] || promo.items.find((i) => i.visuel)?.visuel || promo.items[0].p.image) : '/assets/logos/logo%20wilau.webp',
+        ogImage: hasPromo ? (promo.visuels[0] || promo.items.find((i) => i.visuel)?.visuel || promo.items[0].p.image) : '/assets/logos/logo-wilau.webp',
         body,
     });
 }

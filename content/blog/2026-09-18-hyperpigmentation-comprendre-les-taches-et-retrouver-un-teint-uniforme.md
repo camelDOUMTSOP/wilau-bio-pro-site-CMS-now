@@ -1,7 +1,7 @@
 ---
 title: Hyperpigmentation : comprendre les taches et retrouver un teint uniforme
 date: 2026-09-18T09:00:00.000Z
-image: "assets/images/wilau 11.webp"
+image: "assets/images/wilau-11.webp"
 description: L'hyperpigmentation touche particulièrement les peaux noires et
   métissées. Comprendre ses causes réelles est la première étape pour la
   traiter efficacement, sans agresser sa peau.
