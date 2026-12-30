@@ -1,5 +1,6 @@
 ---
 title: "Lotion Green Moon"
+titre_seo: "Lotion anti-taches et acné Green Moon"
 ordre: 10
 categorie: visage
 gamme: "Lotions"

@@ -1,5 +1,6 @@
 ---
 title: "Crème de visage Diamond"
+titre_seo: "Crème visage Diamond anti-âge"
 ordre: 15
 categorie: visage
 gamme: "Diamond"

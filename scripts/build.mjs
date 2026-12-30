@@ -290,7 +290,7 @@ const truncate = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S
 // Gabarit commun (en-tête, pied de page) — identique aux pages existantes
 // ---------------------------------------------------------------------------
 
-function layout({ title, description, canonical, ogType = 'website', ogImage, head = '', body, active = '', float = '' }) {
+function layout({ title, description, canonical, robots = 'index, follow', ogType = 'website', ogImage, head = '', body, active = '', float = '' }) {
     const nav = (href, label, key) => `<li><a href="${href}"${active === key ? ' class="active"' : ''}>${label}</a></li>`;
     return `<!DOCTYPE html>
 <html lang="fr">
@@ -308,10 +308,10 @@ function layout({ title, description, canonical, ogType = 'website', ogImage, he
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="${SITE}${canonical}">
+    <meta name="robots" content="${robots}">${canonical ? `
+    <link rel="canonical" href="${SITE}${canonical}">` : ''}
     <meta property="og:type" content="${ogType}">
-    <meta property="og:url" content="${SITE}${canonical}">
+    <meta property="og:url" content="${SITE}${canonical || '/'}">
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
     <meta property="og:image" content="${SITE}${ogImage}">
@@ -365,12 +365,13 @@ ${body}
                         <li><a href="/produits-services">La Boutique</a></li>
                         <li><a href="/a-propos-contact">Notre Histoire</a></li>
                         <li><a href="/blog">Blog</a></li>
+                        <li><a href="/promotions">Promotions</a></li>
                     </ul>
                 </div>
                 <div class="footer-col contact-col">
                     <h3 class="footer-title">Contact</h3>
                     <ul>
-                        <li><i class="fas fa-map-marker-alt gold-text"></i> Douala & Yaoundé, Cameroun</li>
+                        <li><i class="fas fa-map-marker-alt gold-text"></i> Cabinet : Titi Garage, Yaoundé<br>Produits disponibles à Douala & Yaoundé</li>
                         <li><i class="fab fa-whatsapp gold-text"></i> +237 699 430 350</li>
                     </ul>
                 </div>
@@ -410,6 +411,7 @@ function loadProducts() {
                 slug,
                 url: `/produits/${slug}`,
                 title: data.title || slug,
+                titreSeo: data.titre_seo || data.title || slug,
                 ordre: Number(data.ordre) || 999,
                 categorie,
                 categorieLabel: (CATEGORIES[categorie] || { label: categorie }).label,
@@ -507,7 +509,7 @@ function productPage(p, products, articles) {
                     <div class="product-price product-price-big">${formatPrix(p)}</div>
                     <div class="product-hero-actions">
                         <a href="${orderLink(p)}" class="btn btn-primary" data-order target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
-                        <a href="${whatsappLink(`Bonjour WiLAU BIO, j'aimerais un conseil : le produit *${p.title}* est-il adapté à ma peau ?`)}" class="btn btn-outline" target="_blank" rel="noopener">Demander conseil</a>
+                        <a href="${whatsappLink(`Bonjour WiLAU BIO, je viens de votre site web et j'aimerais un conseil : le produit *${p.title}* est-il adapté à ma peau ?`)}" class="btn btn-outline" target="_blank" rel="noopener">Demander conseil</a>
                     </div>
                     <ul class="product-reassurance">
                         <li><i class="fas fa-comments"></i> Commande et conseil personnalisé sur WhatsApp</li>
@@ -571,7 +573,7 @@ ${linkedArticles.length ? `
     </main>`;
 
     return layout({
-        title: `${p.title} — ${p.categorieLabel} | WiLAU BIO Douala & Yaoundé`,
+        title: `${p.titreSeo}${p.prix ? ` : ${p.prix} FCFA` : ''} | WiLAU BIO Douala & Yaoundé`,
         description: p.descriptionSeo,
         canonical: p.url,
         float: `<a href="${orderLink(p)}" class="whatsapp-float whatsapp-float-cta" data-order target="_blank" rel="noopener" aria-label="Commander ${esc(p.title)} sur WhatsApp"><i class="fab fa-whatsapp"></i><span>Commander</span></a>`,
@@ -657,6 +659,9 @@ function blogCard(a) {
                 </article>`;
 }
 
+// Le nom du site n'est ajouté au titre que s'il reste lisible en entier dans Google.
+const articleTitle = (t) => (`${t} | WiLAU BIO`.length <= 65 ? `${t} | WiLAU BIO` : t);
+
 function articlePage(a, articles, products) {
     const citedProducts = products.filter((p) => mentionsProduct(a.body, p.slug)).slice(0, 4);
     const others = articles.filter((x) => x.published && x.slug !== a.slug).slice(0, 3);
@@ -701,7 +706,7 @@ function articlePage(a, articles, products) {
             <div class="cta-blog mt-3 center p-3 bg-dark text-light border-gold">
                 <h2 class="gold-text">Besoin d'un conseil personnalisé ?</h2>
                 <p>Décrivez votre peau ou vos cheveux sur WhatsApp, nous vous orientons vers la routine la plus adaptée.</p>
-                <a href="${whatsappLink(`Bonjour WiLAU BIO, je viens de lire votre article « ${a.title} » et j'aimerais un conseil.`)}" class="btn btn-primary gold-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Demander conseil sur WhatsApp</a>
+                <a href="${whatsappLink(`Bonjour WiLAU BIO, je viens de lire sur votre site web l'article « ${a.title} » et j'aimerais un conseil.`)}" class="btn btn-primary gold-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Demander conseil sur WhatsApp</a>
             </div>
 ${citedProducts.length ? `
             <section class="product-related">
@@ -721,7 +726,7 @@ ${others.length ? `
     </main>`;
 
     return layout({
-        title: `${a.title} | Blog WiLAU BIO`,
+        title: articleTitle(a.title),
         description: a.description,
         canonical: a.url,
         ogType: 'article',
@@ -748,7 +753,7 @@ ${others.length ? `
 const promoStart = (d) => (d ? Date.parse(`${String(d).slice(0, 10)}T00:00:00+01:00`) : -Infinity);
 const promoEnd = (d) => (d ? Date.parse(`${String(d).slice(0, 10)}T23:59:59+01:00`) : Infinity);
 
-const promoLink = (title) => whatsappLink(`Bonjour WiLAU BIO ✨, je veux bénéficier de la promotion sur le produit : *${title}*. Est-il disponible ?`);
+const promoLink = (title) => whatsappLink(`Bonjour WiLAU BIO ✨, je viens de votre site web et je veux bénéficier de la promotion sur le produit : *${title}*. Est-il disponible ?`);
 
 function loadPromo(products) {
     const file = 'content/promotion.md';
@@ -832,7 +837,7 @@ ${hasPromo && promo.soins.length ? promo.soins.map((x) => `
                         ${x.prix ? `<div class="product-price product-price-big promo-price"><strong>${esc(x.prix)} FCFA</strong></div>` : ''}
                         ${x.details ? `<p>${esc(x.details)}</p>` : ''}
                         ${x.adresse ? `<p><i class="fas fa-map-marker-alt gold-text"></i> ${esc(x.adresse)}</p>` : ''}
-                        <a href="${whatsappLink(`Bonjour WiLAU BIO ✨, je veux bénéficier de la promotion : *${x.titre}*${x.prix ? ` à ${x.prix} FCFA` : ''}. Quelles sont vos disponibilités ?`)}" class="btn btn-primary" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Réserver sur WhatsApp</a>
+                        <a href="${whatsappLink(`Bonjour WiLAU BIO ✨, je viens de votre site web et je veux bénéficier de la promotion : *${x.titre}*${x.prix ? ` à ${x.prix} FCFA` : ''}. Quelles sont vos disponibilités ?`)}" class="btn btn-primary" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Réserver sur WhatsApp</a>
                     </div>
                 </section>`).join('') : ''}
                 <div class="cta-blog mt-3 center p-3 bg-dark text-light border-gold">
@@ -848,7 +853,7 @@ ${hasPromo && promo.soins.length ? promo.soins.map((x) => `
                     <p>${hasPromo ? `La promotion « ${esc(promo.titre)} » est terminée. Merci à toutes celles qui en ont profité !` : ''} Suivez-nous sur Facebook ou écrivez-nous sur WhatsApp pour être prévenue de la prochaine offre.</p>
                 </div>
                 <div class="center mt-2">
-                    <a href="${whatsappLink("Bonjour WiLAU BIO ✨, j'aimerais être prévenue de votre prochaine promotion.")}" class="btn btn-primary" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Être prévenue sur WhatsApp</a>
+                    <a href="${whatsappLink("Bonjour WiLAU BIO ✨, je viens de votre site web et j'aimerais être prévenue de votre prochaine promotion.")}" class="btn btn-primary" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Être prévenue sur WhatsApp</a>
                     <a href="https://www.facebook.com/share/1AywynfpGF/" class="btn btn-outline" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i> Suivre WiLAU BIO</a>
                     <p class="mt-2"><a href="/produits-services">Voir tous nos produits →</a></p>
                 </div>
@@ -955,6 +960,15 @@ for (const f of fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'))) {
 const products = loadProducts();
 const articles = loadArticles();
 
+// Dans un article, {{prix:slug}} est remplacé par le prix actuel de la fiche produit.
+for (const a of articles) {
+    a.body = a.body.replace(/\{\{prix:([\w-]+)\}\}/g, (_, slug) => {
+        const p = products.find((x) => x.slug === slug);
+        if (!p || !p.prix) throw new Error(`${a.file} : prix introuvable pour « ${slug} »`);
+        return `${p.prix} FCFA`;
+    });
+}
+
 cleanDir('produits');
 for (const p of products) write(`produits/${p.slug}.html`, productPage(p, products, articles));
 
@@ -984,6 +998,20 @@ write('data/articles.json', JSON.stringify(articles.map((a) => ({
 const promo = loadPromo(products);
 write('promotions.html', promoPage(promo));
 write('data/promo.json', JSON.stringify(promoJson(promo), null, 2) + '\n');
+
+write('404.html', layout({
+    title: 'Page introuvable | WiLAU BIO',
+    description: "Cette page n'existe pas ou a changé d'adresse.",
+    robots: 'noindex, follow',
+    ogImage: '/assets/images/og-wilau-bio.jpg',
+    body: `    <main class="product-page">
+        <div class="container center">
+            <h1>Page introuvable</h1>
+            <p>Cette page n'existe pas ou a changé d'adresse.</p>
+            <p class="mt-2"><a href="/produits-services" class="btn btn-primary">Voir nos produits</a> <a href="/blog" class="btn btn-outline">Lire le blog</a></p>
+        </div>
+    </main>`,
+}));
 
 write('sitemap.xml', sitemap(products, articles));
 

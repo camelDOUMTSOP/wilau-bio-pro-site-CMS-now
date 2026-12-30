@@ -1,5 +1,6 @@
 ---
 title: "Masque Argile Blanche"
+titre_seo: "Masque argile blanche, peau mature"
 ordre: 6
 categorie: visage
 gamme: "Masques à l'argile"

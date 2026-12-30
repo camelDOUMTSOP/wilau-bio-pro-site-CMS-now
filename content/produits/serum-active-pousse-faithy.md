@@ -1,5 +1,6 @@
 ---
 title: "Sérum Active Pousse Faithy"
+titre_seo: "Sérum pousse cheveux et barbe Faithy"
 ordre: 28
 categorie: cheveux
 gamme: "Faithy"

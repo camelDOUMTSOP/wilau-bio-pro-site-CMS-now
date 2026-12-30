@@ -1,5 +1,6 @@
 ---
 title: "Lait corps Diamond"
+titre_seo: "Lait corps Diamond, éclat du teint"
 ordre: 21
 categorie: corps
 gamme: "Diamond"

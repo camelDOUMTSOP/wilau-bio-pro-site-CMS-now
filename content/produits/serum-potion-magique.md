@@ -1,5 +1,6 @@
 ---
 title: "Sérum Potion Magique"
+titre_seo: "Sérum cernes et ridules Potion Magique"
 ordre: 11
 categorie: visage
 filtres: "visage serum"

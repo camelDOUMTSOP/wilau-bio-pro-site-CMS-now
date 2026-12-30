@@ -1,5 +1,6 @@
 ---
 title: "Huile Faithy"
+titre_seo: "Huile Faithy, pousse des cheveux"
 ordre: 27
 categorie: cheveux
 gamme: "Faithy"

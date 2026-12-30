@@ -4,6 +4,8 @@
   "description": "",
   "main": "converts.js",
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

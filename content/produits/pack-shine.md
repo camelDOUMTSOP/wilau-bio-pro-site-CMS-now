@@ -1,5 +1,6 @@
 ---
 title: "Pack Shine"
+titre_seo: "Pack Shine, éclat visage et corps"
 ordre: 29
 categorie: pack
 gamme: "Shine"

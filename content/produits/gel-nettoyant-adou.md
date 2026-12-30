@@ -1,5 +1,6 @@
 ---
 title: "Gel Nettoyant Adou"
+titre_seo: "Gel nettoyant visage Adou, pores"
 ordre: 3
 categorie: visage
 gamme: "Adou"

@@ -1,5 +1,6 @@
 ---
 title: "Crème de visage Diva"
+titre_seo: "Crème visage Diva anti-imperfections"
 ordre: 14
 categorie: visage
 gamme: "Diva"

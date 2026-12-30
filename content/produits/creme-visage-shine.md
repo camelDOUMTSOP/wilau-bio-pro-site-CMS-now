@@ -1,5 +1,6 @@
 ---
 title: "Crème de visage Shine"
+titre_seo: "Crème de jour Shine, éclat du teint"
 ordre: 12
 categorie: visage
 gamme: "Shine"

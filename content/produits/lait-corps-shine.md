@@ -1,5 +1,6 @@
 ---
 title: "Lait corps Shine"
+titre_seo: "Lait corps Shine hydratant"
 ordre: 18
 categorie: corps
 gamme: "Shine"

@@ -1,5 +1,6 @@
 ---
 title: "Masque Argile Rouge"
+titre_seo: "Masque argile rouge, peau sèche"
 ordre: 7
 categorie: visage
 gamme: "Masques à l'argile"

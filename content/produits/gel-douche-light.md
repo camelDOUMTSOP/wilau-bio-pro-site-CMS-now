@@ -1,5 +1,6 @@
 ---
 title: "Gel Douche Light"
+titre_seo: "Gel douche gommant Light"
 ordre: 16
 categorie: corps
 gamme: "Shine & Kimmy"

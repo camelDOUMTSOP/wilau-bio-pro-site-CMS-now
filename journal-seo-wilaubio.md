@@ -2,6 +2,18 @@
 
 Historique des actions menées dans le cadre de l'objectif : 10 nouveaux clients en 3 mois (01/09/2026 → 01/12/2026). Contexte permanent du projet : voir [CLAUDE.md](CLAUDE.md).
 
+## 2026-12-30 — Audit SEO en 23 points (comparaison JP Solaire) + corrections
+
+Constat Search Console : 60 pages indexées ; 54 doublons « autre page avec balise canonique correcte » ; aucun sitemap visible dans la liste. L'indexation n'est plus le frein : le travail porte sur le classement et la présence locale.
+
+- **Titres des 33 fiches** : champ `titre_seo` (produit + besoin), prix ajouté automatiquement.
+- **Articles** : karité réécrit (mise en forme abîmée, affirmations adoucies) ; sommeil réécrit (il contenait le texte de l'article « assiette ») ; nouvel article des prix, avec `{{prix:slug}}` remplacé par le prix de la fiche.
+- **Présence locale** : adresse Titi Garage, horaires et lien d'avis Google sur la page contact ; adresse et horaires dans les données structurées ; nom WiLAU BIO dans le H1 de l'accueil.
+- **Technique** : `robots.txt` avec le sitemap, page 404, copie `workers.dev` désactivée, liens internes sans `.html`, lien fixe vers `/promotions`.
+- **Contrôle avant mise en ligne** : `scripts/check-seo.mjs` arrête le déploiement en cas d'erreur.
+- **Mesure** : événement GA4 `contact` (paramètres `canal`, `zone`, `libelle`, `langue`) ; messages WhatsApp qui mentionnent le site.
+- **À faire côté humain** : « Always Use HTTPS » dans Cloudflare, envoi du sitemap, événement clé et dimensions dans GA4, fiche Google, avis, annuaires.
+
 ## 2026-11-29 — Audit visuel « portfolio GoLead Forge » (20 points) + promotion de fin d'année
 
 - **Promotion (19-29/11)** : page fixe `/promotions` (content/promotion.md, rubrique « Promotion » du CMS), 25 produits jusqu'au 5 janvier 2027 inclus, Pack Beauté du cabinet de Yaoundé. Lien « Promos » dans le menu, badge, prix barrés et message WhatsApp « promotion » gérés par js/main.js : tout disparaît seul après la date de fin.

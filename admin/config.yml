@@ -45,6 +45,7 @@ collections:
     public_folder: ""
     fields:
       - { label: "Nom du produit", name: "title", widget: "string" }
+      - { label: "Titre Google : produit + besoin, 40 caractères max (le prix est ajouté tout seul)", name: "titre_seo", widget: "string", required: false }
       - { label: "Ordre d'affichage dans le catalogue", name: "ordre", widget: "number", value_type: "int" }
       - label: "Catégorie"
         name: "categorie"

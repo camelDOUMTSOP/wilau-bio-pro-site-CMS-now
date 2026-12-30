@@ -1,5 +1,6 @@
 ---
 title: "Lait Démaquillant Lyly"
+titre_seo: "Lait démaquillant doux Lyly"
 ordre: 1
 categorie: visage
 gamme: "Lyly"

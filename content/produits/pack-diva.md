@@ -1,5 +1,6 @@
 ---
 title: "Pack Diva"
+titre_seo: "Pack Diva anti-taches visage et corps"
 ordre: 31
 categorie: pack
 gamme: "Diva"

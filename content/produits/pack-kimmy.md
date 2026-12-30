@@ -1,5 +1,6 @@
 ---
 title: "Pack Kimmy"
+titre_seo: "Pack Kimmy, teint caramel"
 ordre: 30
 categorie: pack
 gamme: "Kimmy"

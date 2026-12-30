@@ -1,5 +1,6 @@
 ---
 title: "Lait corps Diva"
+titre_seo: "Lait corps Diva, teint uniforme"
 ordre: 20
 categorie: corps
 gamme: "Diva"

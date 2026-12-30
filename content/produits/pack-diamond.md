@@ -1,5 +1,6 @@
 ---
 title: "Pack Diamond"
+titre_seo: "Pack Diamond anti-âge visage et corps"
 ordre: 32
 categorie: pack
 gamme: "Diamond"

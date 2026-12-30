@@ -1,5 +1,6 @@
 ---
 title: "Lait corps Kimmy"
+titre_seo: "Lait corps Kimmy, teint caramel"
 ordre: 19
 categorie: corps
 gamme: "Kimmy"

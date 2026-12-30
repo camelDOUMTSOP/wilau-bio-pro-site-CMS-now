@@ -1,5 +1,6 @@
 ---
 title: "Masque Argile Rose"
+titre_seo: "Masque argile rose, peau sensible"
 ordre: 8
 categorie: visage
 gamme: "Masques à l'argile"

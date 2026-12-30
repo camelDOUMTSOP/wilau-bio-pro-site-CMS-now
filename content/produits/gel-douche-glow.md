@@ -1,5 +1,6 @@
 ---
 title: "Gel Douche Glow"
+titre_seo: "Gel douche gommant Glow"
 ordre: 17
 categorie: corps
 gamme: "Diva & Diamond"

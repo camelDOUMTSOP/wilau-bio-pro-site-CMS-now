@@ -1,5 +1,6 @@
 ---
 title: "Shampooing Faithy"
+titre_seo: "Shampooing antipelliculaire Faithy"
 ordre: 24
 categorie: cheveux
 gamme: "Faithy"

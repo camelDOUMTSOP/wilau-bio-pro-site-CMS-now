@@ -1,5 +1,6 @@
 ---
 title: "Huile Radiance"
+titre_seo: "Huile pour le corps Radiance"
 ordre: 22
 categorie: corps
 filtres: "corps serum"

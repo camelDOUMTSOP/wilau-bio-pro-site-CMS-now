@@ -270,3 +270,36 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .catch(() => {});
 })();
+
+// MESURE DES DEMANDES DE CONTACT (Google Analytics 4)
+// Envoie l'événement « contact » à chaque clic WhatsApp, téléphone ou e-mail et à
+// chaque envoi de formulaire. Aucune donnée personnelle n'est transmise.
+(function () {
+    const envoyer = (canal, zone, libelle) => {
+        if (typeof window.gtag !== 'function') return;
+        window.gtag('event', 'contact', {
+            canal, zone, libelle: String(libelle || '').replace(/\s+/g, ' ').trim().slice(0, 100),
+            langue: document.documentElement.lang || 'fr', transport_type: 'beacon',
+        });
+    };
+    const zoneDe = (el) => {
+        if (el.closest('.whatsapp-float')) return 'bouton_flottant';
+        if (el.closest('header')) return 'en_tete';
+        if (el.closest('footer')) return 'pied_de_page';
+        if (el.closest('.product-hero')) return 'fiche_produit';
+        if (el.closest('.cta-blog')) return 'bandeau';
+        if (el.closest('.product-card')) return 'carte_produit';
+        return 'contenu';
+    };
+    document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        const href = a.href;
+        const canal = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href) ? 'whatsapp' : href.startsWith('tel:') ? 'telephone' : href.startsWith('mailto:') ? 'email' : '';
+        if (canal) envoyer(canal, zoneDe(a), a.textContent.trim() || a.getAttribute('aria-label'));
+    }, true);
+    document.addEventListener('submit', (e) => {
+        if (e.target.matches('.premium-form')) envoyer('formulaire', 'contenu', 'Formulaire de contact');
+        else if (e.target.matches('.newsletter-form')) envoyer('newsletter', 'pied_de_page', 'Newsletter');
+    }, true);
+})();

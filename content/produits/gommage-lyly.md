@@ -1,5 +1,6 @@
 ---
 title: "Gommage Lyly"
+titre_seo: "Gommage visage et corps Lyly"
 ordre: 4
 categorie: visage
 filtres: "visage corps"

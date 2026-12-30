@@ -1,5 +1,6 @@
 ---
 title: "Secret de Mémé"
+titre_seo: "Crème raffermissante seins Secret de Mémé"
 ordre: 23
 categorie: corps
 gamme: "Secret de Mémé"

@@ -1,5 +1,6 @@
 ---
 title: "Pack Faithy"
+titre_seo: "Pack Faithy, soins cheveux crépus"
 ordre: 33
 categorie: pack
 gamme: "Faithy"

@@ -1,5 +1,6 @@
 ---
 title: "Traitement Faithy"
+titre_seo: "Traitement anti-casse cheveux Faithy"
 ordre: 26
 categorie: cheveux
 gamme: "Faithy"

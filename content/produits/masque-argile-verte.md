@@ -1,5 +1,6 @@
 ---
 title: "Masque Argile Verte"
+titre_seo: "Masque argile verte, peau grasse"
 ordre: 5
 categorie: visage
 gamme: "Masques à l'argile"

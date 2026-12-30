@@ -1,5 +1,6 @@
 ---
 title: "Crème de visage Kimmy"
+titre_seo: "Crème visage Kimmy, teint caramel"
 ordre: 13
 categorie: visage
 gamme: "Kimmy"

@@ -1,5 +1,6 @@
 ---
 title: "Lotion Pink Sun"
+titre_seo: "Lotion anti-taches et acné Pink Sun"
 ordre: 9
 categorie: visage
 gamme: "Lotions"

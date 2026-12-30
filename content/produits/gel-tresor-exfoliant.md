@@ -1,5 +1,6 @@
 ---
 title: "Gel Trésor Exfoliant"
+titre_seo: "Gel exfoliant visage Trésor"
 ordre: 2
 categorie: visage
 gamme: "Trésor"

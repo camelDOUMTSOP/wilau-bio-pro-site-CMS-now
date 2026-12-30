@@ -31,6 +31,9 @@ Départ : 01/09/2026 — Échéance : 01/12/2026.
 - Le générateur applique aussi des finitions à **toutes** les pages HTML (générées et écrites à la main) : `<i class="fa…">` → SVG intégré (`scripts/icons.mjs`, plus de Font Awesome), width/height + `loading="lazy"` sur les `<img>`, `twitter:card`. Pour une nouvelle icône, ajouter son tracé dans `scripts/icons.mjs`.
 - Noms de fichiers d'images : minuscules avec tirets, jamais d'espace.
 - Promotion en cours : `content/promotion.md` (rubrique « Promotion » du CMS) → `/promotions` + `data/promo.json` ; bandeau, prix barrés et fin automatique gérés dans `js/main.js`.
+- **Contrôle SEO `scripts/check-seo.mjs`** (`npm run check:seo`) : lancé après le générateur à chaque mise en ligne ; une erreur (canonique, lien cassé, sitemap, article en double…) arrête le déploiement.
+- Titre Google d'une fiche : champ `titre_seo` + prix automatique. Dans un article, `{{prix:slug}}` affiche le prix actuel de la fiche.
+- Mesure : `js/main.js` envoie l'événement GA4 `contact` (canal, zone, libelle, langue).
 - Prévisualisation locale : `node scripts/serve.mjs` (imite les URL sans `.html` de Cloudflare).
 - `<head>` dupliqué dans chaque page HTML écrite à la main (accueil, produits-services, à propos, blog, 3 articles statiques) — toute balise globale doit y être répétée, ainsi que dans `layout()` de `scripts/build.mjs`.
 

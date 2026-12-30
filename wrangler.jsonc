@@ -2,9 +2,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wilaubio",
   "compatibility_date": "2026-09-02",
+  // Le site n'est servi que sur wilaubio.com (pas de copie sur workers.dev, vue comme un doublon).
+  "workers_dev": false,
+  "preview_urls": false,
   // Régénère fiches produits, articles et sitemap à partir de content/ avant chaque mise en ligne.
   "build": {
-    "command": "node scripts/build.mjs"
+    "command": "node scripts/build.mjs && node scripts/check-seo.mjs"
   },
   "assets": {
     "directory": "./",

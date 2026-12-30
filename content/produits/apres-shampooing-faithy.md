@@ -1,5 +1,6 @@
 ---
 title: "Après-shampooing Faithy (Leave-in conditioner)"
+titre_seo: "Après-shampooing démêlant Faithy"
 ordre: 25
 categorie: cheveux
 gamme: "Faithy"
